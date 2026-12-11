@@ -1,0 +1,377 @@
+<!DOCTYPE html><html lang="es"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BTC Radar — Gráfico AMOLED</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="d1e2e5796ddb4cc9===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#FFB874',
+        'on-primary': '#4B2800',
+        'primary-container': '#F7931A',
+        'on-primary-container': '#2D1600',
+        'secondary': '#4AE176',
+        'on-secondary': '#003915',
+        'secondary-container': '#21C45D',
+        'on-secondary-container': '#002109',
+        'tertiary': '#86CFFF',
+        'on-tertiary': '#00344C',
+        'error': '#FFB4AB',
+        'on-error': '#690005',
+        'error-container': '#93000A',
+        'on-error-container': '#FFDAD6',
+        'bull': '#21C45D',
+        'bear': '#FF5449',
+        'surface': '#000000',
+        'surface-container-lowest': '#000000',
+        'surface-container-low': '#0B0D12',
+        'surface-container': '#12151C',
+        'surface-container-high': '#1B1F28',
+        'surface-container-highest': '#262B36',
+        'on-surface': '#E0E2EF',
+        'on-surface-variant': '#A9ABB7',
+        'outline': '#747782',
+        'outline-variant': '#232732',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Wix Madefor Display"', 'sans-serif'],
+        'headline': ['"Wix Madefor Display"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg-mobile': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-md': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Spline+Sans+Mono:wght@500&amp;family=Wix+Madefor+Display:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-screen w-full max-w-md mx-auto bg-surface flex flex-col justify-between pb-24">
+
+    <!-- Top Brand Header -->
+    <header class="sticky top-0 z-20 bg-surface px-page-margin pt-gutter-md pb-gutter-sm flex items-center justify-between gap-gutter-sm">
+      <div class="flex items-center gap-gutter-sm">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrDCSvUIyWIIibx0rg8H3gvoV7ewpWqv7dvLYX0iOE4ZcIKb_dzMapNlRQbn2OcGBs277zE62I3CBXuFvTdixAwD3E1nk8PRKW6sVNtmcOckfusRzssKRxySKJCAnUOsZmVwDfCM4kuJvMJNdeWgfNgIdY4-bgeKZwV2jt1X8RsD5Jl97XdSne95Ep8tIYwoa7-jzHAN3-Z3QhZpLFhL4hpLnj3M3e4dzT5MfymRKTRHj9UGISXPzRGhDOM" alt="Notificador by Manulex" class="w-10 h-10 rounded-md object-cover shrink-0" data-stitch-original-src="5f3f292a7e27aba3===../../uploads/notificador-manulex-49abf4.webp">
+        <div class="flex items-baseline gap-gutter-xs">
+          <span class="font-headline text-headline-lg-mobile text-on-surface" data-design-text-token="headline-lg-mobile">BTC</span>
+          <span class="font-headline text-headline-lg-mobile text-primary-container" data-design-text-token="headline-lg-mobile">Radar</span>
+        </div>
+      </div>
+      <span class="px-gutter-sm py-gutter-xs rounded-full bg-surface-container-high border border-outline-variant font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">
+        Demo
+      </span>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 px-page-margin py-gutter-sm flex flex-col gap-gutter-md">
+
+      <!-- Asset Row + Chart Mode Toggle Button -->
+      <section class="flex items-center justify-between gap-gutter-sm" aria-label="Activo y modo de gráfico">
+        <div class="flex items-center gap-gutter-sm">
+          <div class="w-10 h-10 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center shrink-0" aria-hidden="true">
+            <span class="material-symbols-outlined text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;">currency_bitcoin</span>
+          </div>
+          <div class="flex flex-col">
+            <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Bitcoin</span>
+            <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">BTC / USD</span>
+          </div>
+        </div>
+
+        <!-- Chart Mode Switch Button (Velas <-> Línea) -->
+        <button id="chart-mode-toggle" data-component-id="chip-with-icon" data-component-type="chip" data-component-variant="with-icon" type="button" aria-pressed="false" aria-label="Cambiar modo de gráfico entre velas y línea" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-full bg-surface-container-high border border-outline-variant text-on-surface font-label text-label-sm transition-colors duration-state-change ease-state-change hover:bg-surface-container-highest">
+          <span id="chart-mode-icon" class="material-symbols-outlined text-secondary text-title-md" aria-hidden="true">candlestick_chart</span>
+          <span id="chart-mode-label" data-design-text-token="label-sm">Velas</span>
+        </button>
+      </section>
+
+      <!-- Price & 24h Variation -->
+      <section class="flex flex-col gap-gutter-xs" aria-label="Precio actual de Bitcoin">
+        <p id="radar-price" class="font-headline text-display-lg-mobile text-on-surface tabular-nums" data-design-text-token="display-lg-mobile">$46,250.80</p>
+        <div class="inline-flex items-center gap-gutter-xs">
+          <span id="radar-trend-icon" class="material-symbols-outlined text-secondary text-label-lg" aria-hidden="true">trending_up</span>
+          <span id="radar-change" class="font-label text-label-lg text-secondary tabular-nums" data-design-text-token="label-lg">+1.24% últimas 24 h</span>
+        </div>
+      </section>
+
+      <!-- Interactive Candlestick & Line Chart -->
+      <section class="w-full py-gutter-xs" aria-label="Gráfico de movimientos de Bitcoin">
+        <svg viewBox="0 0 358 210" class="w-full h-52 block" role="img" aria-label="Gráfico de Bitcoin en dólares con modo velas y línea">
+          <defs>
+            <linearGradient id="radarLineGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#F7931A" stop-opacity="0.30"></stop>
+              <stop offset="100%" stop-color="#F7931A" stop-opacity="0.0"></stop>
+            </linearGradient>
+          </defs>
+
+          <!-- Horizontal Price Gridlines -->
+          <line x1="0" y1="20" x2="296" y2="20" stroke="#232732" stroke-width="1" stroke-dasharray="2 3"></line>
+          <line x1="0" y1="58" x2="296" y2="58" stroke="#232732" stroke-width="1" stroke-dasharray="2 3"></line>
+          <line x1="0" y1="96" x2="296" y2="96" stroke="#232732" stroke-width="1" stroke-dasharray="2 3"></line>
+          <line x1="0" y1="134" x2="296" y2="134" stroke="#232732" stroke-width="1" stroke-dasharray="2 3"></line>
+          <line x1="0" y1="172" x2="296" y2="172" stroke="#232732" stroke-width="1" stroke-dasharray="2 3"></line>
+
+          <!-- Y-Axis Labels -->
+          <text x="304" y="24" fill="#A9ABB7" font-size="10" font-family="Spline Sans Mono, monospace">47,000</text>
+          <text x="304" y="62" fill="#A9ABB7" font-size="10" font-family="Spline Sans Mono, monospace">46,500</text>
+          <text x="304" y="100" fill="#A9ABB7" font-size="10" font-family="Spline Sans Mono, monospace">46,000</text>
+          <text x="304" y="138" fill="#A9ABB7" font-size="10" font-family="Spline Sans Mono, monospace">45,500</text>
+          <text x="304" y="176" fill="#A9ABB7" font-size="10" font-family="Spline Sans Mono, monospace">45,000</text>
+
+          <!-- Candlestick Mode Group -->
+          <g id="candlestick-group">
+            <!-- Bearish Red Candles (#FF5449) & Bullish Green Candles (#21C45D) -->
+            <line x1="12" y1="40" x2="12" y2="72" stroke="#FF5449" stroke-width="1.5"></line>
+            <rect x="8" y="48" width="8" height="14" rx="1" fill="#FF5449"></rect>
+
+            <line x1="25" y1="44" x2="25" y2="78" stroke="#21C45D" stroke-width="1.5"></line>
+            <rect x="21" y="54" width="8" height="14" rx="1" fill="#21C45D"></rect>
+
+            <line x1="38" y1="30" x2="38" y2="64" stroke="#21C45D" stroke-width="1.5"></line>
+            <rect x="34" y="40" width="8" height="16" rx="1" fill="#21C45D"></rect>
+
+            <line x1="51" y1="54" x2="51" y2="88" stroke="#FF5449" stroke-width="1.5"></line>
+            <rect x="47" y="64" width="8" height="16" rx="1" fill="#FF5449"></rect>
+
+            <line x1="64" y1="48" x2="64" y2="82" stroke="#21C45D" stroke-width="1.5"></line>
+            <rect x="60" y="56" width="8" height="14" rx="1" fill="#21C45D"></rect>
+
+            <line x1="77" y1="74" x2="77" y2="108" stroke="#21C45D" stroke-width="1.5"></line>
+            <rect x="73" y="82" width="8" height="14" rx="1" fill="#21C45D"></rect>
+
+            <line x1="90" y1="58" x2="90" y2="92" stroke="#FF5449" stroke-width="1.5"></line>
+            <rect x="86" y="68" width="8" height="16" rx="1" fill="#FF5449"></rect>
+
+            <line x1="103" y1="84" x2="103" y2="118" stroke="#21C45D" stroke-width="1.5"></line>
+            <rect x="99" y="92" width="8" height="16" rx="1" fill="#21C45D"></rect>
+
+            <line x1="116" y1="100" x2="116" y2="132" stroke="#21C45D" stroke-width="1.5"></line>
+            <rect x="112" y="108" width="8" height="14" rx="1" fill="#21C45D"></rect>
+
+            <line x1="129" y1="88" x2="129" y2="120" stroke="#FF5449" stroke-width="1.5"></line>
+            <rect x="125" y="96" width="8" height="14" rx="1" fill="#FF5449"></rect>
+
+            <line x1="142" y1="124" x2="142" y2="156" stroke="#21C45D" stroke-width="1.5"></line>
+            <rect x="138" y="132" width="8" height="16" rx="1" fill="#21C45D"></rect>
+
+            <line x1="155" y1="140" x2="155" y2="170" stroke="#21C45D" stroke-width="1.5"></line>
+            <rect x="151" y="148" width="8" height="14" rx="1" fill="#21C45D"></rect>
+
+            <line x1="168" y1="130" x2="168" y2="160" stroke="#FF5449" stroke-width="1.5"></line>
+            <rect x="164" y="138" width="8" height="14" rx="1" fill="#FF5449"></rect>
+
+            <line x1="181" y1="104" x2="181" y2="136" stroke="#21C45D" stroke-width="1.5"></line>
+            <rect x="177" y="114" width="8" height="14" rx="1" fill="#21C45D"></rect>
+
+            <line x1="194" y1="120" x2="194" y2="150" stroke="#21C45D" stroke-width="1.5"></line>
+            <rect x="190" y="128" width="8" height="14" rx="1" fill="#21C45D"></rect>
+
+            <line x1="207" y1="84" x2="207" y2="116" stroke="#FF5449" stroke-width="1.5"></line>
+            <rect x="203" y="92" width="8" height="14" rx="1" fill="#FF5449"></rect>
+
+            <line x1="220" y1="68" x2="220" y2="96" stroke="#21C45D" stroke-width="1.5"></line>
+            <rect x="216" y="76" width="8" height="12" rx="1" fill="#21C45D"></rect>
+
+            <line x1="233" y1="78" x2="233" y2="108" stroke="#21C45D" stroke-width="1.5"></line>
+            <rect x="229" y="86" width="8" height="14" rx="1" fill="#21C45D"></rect>
+
+            <line x1="246" y1="52" x2="246" y2="86" stroke="#FF5449" stroke-width="1.5"></line>
+            <rect x="242" y="62" width="8" height="14" rx="1" fill="#FF5449"></rect>
+
+            <line x1="259" y1="62" x2="259" y2="94" stroke="#21C45D" stroke-width="1.5"></line>
+            <rect x="255" y="70" width="8" height="14" rx="1" fill="#21C45D"></rect>
+
+            <line x1="272" y1="46" x2="272" y2="78" stroke="#21C45D" stroke-width="1.5"></line>
+            <rect x="268" y="54" width="8" height="14" rx="1" fill="#21C45D"></rect>
+
+            <line x1="285" y1="54" x2="285" y2="86" stroke="#FF5449" stroke-width="1.5"></line>
+            <rect x="281" y="64" width="8" height="14" rx="1" fill="#FF5449"></rect>
+          </g>
+
+          <!-- Line Mode Group (toggled by user) -->
+          <g id="line-group" hidden>
+            <path d="M 12 56 L 38 48 L 64 62 L 90 76 L 116 114 L 142 140 L 155 154 L 181 120 L 207 98 L 220 82 L 246 68 L 272 60 L 285 76 L 285 172 L 12 172 Z" fill="url(#radarLineGrad)"></path>
+            <path d="M 12 56 L 38 48 L 64 62 L 90 76 L 116 114 L 142 140 L 155 154 L 181 120 L 207 98 L 220 82 L 246 68 L 272 60 L 285 76" fill="none" stroke="#F7931A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"></path>
+            <circle cx="285" cy="76" r="8" fill="#F7931A" fill-opacity="0.24"></circle>
+            <circle cx="285" cy="76" r="4" fill="#F7931A"></circle>
+          </g>
+
+          <!-- Current Price Dashed Line & Badge -->
+          <line x1="0" y1="76" x2="298" y2="76" stroke="#F7931A" stroke-width="1.2" stroke-dasharray="4 4"></line>
+          <rect x="300" y="66" width="54" height="20" rx="5" fill="#F7931A"></rect>
+          <text x="327" y="80" text-anchor="middle" fill="#2D1600" font-size="10" font-weight="700" font-family="Spline Sans Mono, monospace">46,250</text>
+
+          <!-- X-Axis Time Labels -->
+          <text x="12" y="198" fill="#A9ABB7" font-size="10" font-family="Spline Sans Mono, monospace">10:00</text>
+          <text x="148" y="198" text-anchor="middle" fill="#A9ABB7" font-size="10" font-family="Spline Sans Mono, monospace">11:30</text>
+          <text x="285" y="198" text-anchor="end" fill="#A9ABB7" font-size="10" font-family="Spline Sans Mono, monospace">13:00</text>
+        </svg>
+      </section>
+
+      <!-- Timeframe Pills -->
+      <section class="grid grid-cols-6 gap-gutter-xs" role="tablist" aria-label="Intervalo temporal">
+        <button data-tf="15M" type="button" aria-pressed="false" class="radar-tf-btn py-gutter-sm rounded-full bg-surface-container-low text-on-surface-variant font-label text-label-sm hover:text-on-surface">
+          <span data-design-text-token="label-sm">15M</span>
+        </button>
+        <button data-tf="1H" type="button" aria-pressed="true" class="radar-tf-btn py-gutter-sm rounded-full bg-surface-container-highest text-on-surface border border-outline-variant font-label text-label-sm">
+          <span data-design-text-token="label-sm">1H</span>
+        </button>
+        <button data-tf="4H" type="button" aria-pressed="false" class="radar-tf-btn py-gutter-sm rounded-full bg-surface-container-low text-on-surface-variant font-label text-label-sm hover:text-on-surface">
+          <span data-design-text-token="label-sm">4H</span>
+        </button>
+        <button data-tf="24H" type="button" aria-pressed="false" class="radar-tf-btn py-gutter-sm rounded-full bg-surface-container-low text-on-surface-variant font-label text-label-sm hover:text-on-surface">
+          <span data-design-text-token="label-sm">24H</span>
+        </button>
+        <button data-tf="7D" type="button" aria-pressed="false" class="radar-tf-btn py-gutter-sm rounded-full bg-surface-container-low text-on-surface-variant font-label text-label-sm hover:text-on-surface">
+          <span data-design-text-token="label-sm">7D</span>
+        </button>
+        <button data-tf="1M" type="button" aria-pressed="false" class="radar-tf-btn py-gutter-sm rounded-full bg-surface-container-low text-on-surface-variant font-label text-label-sm hover:text-on-surface">
+          <span data-design-text-token="label-sm">1M</span>
+        </button>
+      </section>
+
+      <!-- 24h High / Low Cards -->
+      <section class="grid grid-cols-2 gap-gutter-md items-stretch" aria-label="Máximo y mínimo 24 horas">
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full p-gutter-md rounded-lg bg-surface-container border border-outline-variant flex flex-col justify-between gap-gutter-xs">
+          <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Máximo 24 h</span>
+          <p class="font-headline text-title-md text-on-surface tabular-nums" data-design-text-token="title-md">$47,180.00</p>
+        </article>
+
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full p-gutter-md rounded-lg bg-surface-container border border-outline-variant flex flex-col justify-between gap-gutter-xs">
+          <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Mínimo 24 h</span>
+          <p class="font-headline text-title-md text-on-surface tabular-nums" data-design-text-token="title-md">$45,320.00</p>
+        </article>
+      </section>
+
+      <!-- Primary White Pill CTA + Active Alerts Row -->
+      <section class="flex flex-col gap-gutter-md" aria-label="Acciones de alerta">
+        <a href="../price-alerts/PriceAlerts.html" data-component-id="button-pill-cta" data-component-type="button" data-component-variant="pill" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-md rounded-full bg-on-surface text-surface font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-primary">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">add_alert</span>
+          <span data-design-text-token="label-lg">Crear alerta de precio</span>
+        </a>
+
+        <a href="../price-alerts/PriceAlerts.html" class="flex items-center justify-between py-gutter-xs text-on-surface hover:text-primary transition-colors duration-state-change ease-state-change">
+          <span class="font-title text-title-md" data-design-text-token="title-md">Alertas activas</span>
+          <span class="font-title text-title-md tabular-nums" data-design-text-token="title-md">2</span>
+        </a>
+      </section>
+
+    </main>
+
+    <!-- Bottom Navigation Bar (AMOLED) -->
+    <nav class="fixed bottom-0 left-0 right-0 z-30 max-w-md mx-auto bg-surface border-t border-outline-variant px-gutter-lg py-gutter-sm grid grid-cols-3 gap-gutter-sm" aria-label="Navegación principal">
+      <a href="BitcoinRadar.html" aria-current="page" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs rounded-md text-primary-container">
+        <span class="material-symbols-outlined text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">show_chart</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Gráfico</span>
+      </a>
+      <a href="../price-alerts/PriceAlerts.html" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs rounded-md text-on-surface-variant hover:text-on-surface">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">notifications_active</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Alertas</span>
+      </a>
+      <a href="../notification-settings/NotificationSettings.html" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs rounded-md text-on-surface-variant hover:text-on-surface">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">settings</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Ajustes</span>
+      </a>
+    </nav>
+
+  </div>
+
+  <script>
+    (function () {
+      let mode = 'candles';
+      const toggleBtn = document.getElementById('chart-mode-toggle');
+      const modeIcon = document.getElementById('chart-mode-icon');
+      const modeLabel = document.getElementById('chart-mode-label');
+      const candleGroup = document.getElementById('candlestick-group');
+      const lineGroup = document.getElementById('line-group');
+
+      toggleBtn.addEventListener('click', () => {
+        mode = mode === 'candles' ? 'line' : 'candles';
+        if (mode === 'line') {
+          candleGroup.setAttribute('hidden', '');
+          lineGroup.removeAttribute('hidden');
+          modeIcon.textContent = 'show_chart';
+          modeIcon.classList.remove('text-secondary');
+          modeIcon.classList.add('text-primary-container');
+          modeLabel.textContent = 'Línea';
+          toggleBtn.setAttribute('aria-pressed', 'true');
+        } else {
+          lineGroup.setAttribute('hidden', '');
+          candleGroup.removeAttribute('hidden');
+          modeIcon.textContent = 'candlestick_chart';
+          modeIcon.classList.remove('text-primary-container');
+          modeIcon.classList.add('text-secondary');
+          modeLabel.textContent = 'Velas';
+          toggleBtn.setAttribute('aria-pressed', 'false');
+        }
+      });
+
+      const tfBtns = document.querySelectorAll('.radar-tf-btn');
+      tfBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          tfBtns.forEach((b) => {
+            b.setAttribute('aria-pressed', 'false');
+            b.className = 'radar-tf-btn py-gutter-sm rounded-full bg-surface-container-low text-on-surface-variant font-label text-label-sm hover:text-on-surface';
+          });
+          btn.setAttribute('aria-pressed', 'true');
+          btn.className = 'radar-tf-btn py-gutter-sm rounded-full bg-surface-container-highest text-on-surface border border-outline-variant font-label text-label-sm';
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

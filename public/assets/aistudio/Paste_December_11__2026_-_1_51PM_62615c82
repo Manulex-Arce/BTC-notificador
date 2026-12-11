@@ -1,0 +1,840 @@
+# BTC Radar — Notificador by Manulex
+
+Actúa como desarrollador senior de Android, arquitecto de software y diseñador profesional UI/UX especializado en aplicaciones financieras.
+
+Desarrolla una aplicación Android completamente funcional llamada **BTC Radar — Notificador by Manulex**, cuyo objetivo principal sea visualizar los movimientos de Bitcoin en tiempo real y permitir que el usuario configure alarmas personalizadas de precio, recibiendo notificaciones nativas de Android cuando Bitcoin alcance los valores establecidos.
+
+La aplicación debe ser sencilla, rápida, visualmente atractiva, profesional y fiable.
+
+## 1. Objetivo principal
+
+La aplicación debe permitir:
+
+- Consultar el precio real de Bitcoin.
+- Visualizar gráficos interactivos de sus movimientos.
+- Consultar estadísticas del mercado.
+- Crear alarmas de subida de precio.
+- Crear alarmas de bajada de precio.
+- Configurar múltiples alarmas simultáneamente.
+- Recibir notificaciones con la pantalla bloqueada mientras el servicio de monitoreo esté operativo.
+- Recibir notificaciones en smartwatches vinculados al teléfono.
+- Funcionar sin cuentas de usuario ni suscripciones.
+- Funcionar de manera independiente sin requerir un servidor externo inicialmente.
+
+No incluir funciones de compra, venta, trading automático, portafolios ni conexión a cuentas financieras.
+
+## 2. Diseño visual e identidad
+
+Crear una interfaz premium inspirada en TradingView y aplicaciones financieras modernas, con una identidad visual propia de Manulex.
+
+Utilizar la siguiente paleta:
+
+- Fondo AMOLED: #080B10.
+- Fondo de tarjetas: #141922.
+- Bordes: #28303B.
+- Color principal naranja Bitcoin: #F7931A.
+- Verde para subidas: #22C55E.
+- Rojo para bajadas: #EF4444.
+- Texto principal: #F8FAFC.
+- Texto secundario: #94A3B8.
+
+Características visuales:
+
+- Material Design 3.
+- Tipografía moderna y legible.
+- Iconografía minimalista.
+- Esquinas ligeramente redondeadas.
+- Animaciones suaves y discretas.
+- Transiciones fluidas entre pantallas.
+- Modo oscuro predeterminado.
+- Interfaz completamente en español.
+- Diseño adaptable a teléfonos y tablets Android.
+- Compatibilidad con orientación vertical y horizontal.
+- Aprovechar el espacio disponible sin saturar la interfaz.
+- Evitar degradados excesivos y elementos decorativos innecesarios.
+- Mantener una identidad visual consistente en todas las pantallas.
+
+El usuario proporcionará el diseño definitivo del logotipo de la aplicación mediante un archivo gráfico adjunto.
+
+No generar un logotipo alternativo ni modificar el diseño proporcionado.
+
+## 3. Pantalla de inicio — Splash Screen
+
+Cada vez que se realice un inicio en frío de la aplicación, mostrar una pantalla de presentación profesional que identifique claramente la marca Manulex.
+
+### Composición visual
+
+- Fondo negro AMOLED (#080B10), ocupando toda la pantalla.
+- Logotipo personalizado de la aplicación basado en Bitcoin, centrado y con un tamaño considerable.
+- Debajo del logotipo, mostrar exactamente la siguiente frase:
+
+**Notificador by Manulex**
+
+La frase debe ser notoria, fácilmente legible y tener una presencia visual importante.
+
+La palabra Manulex debe destacar mediante una tipografía moderna, de peso semibold o bold, utilizando el color naranja Bitcoin (#F7931A).
+
+No presentar esta frase como un crédito pequeño o secundario. Debe formar parte de la identidad principal de la aplicación.
+
+### Animaciones
+
+- Aparición suave del logotipo mediante una transición de opacidad y escala.
+- Aparición progresiva de la frase «Notificador by Manulex».
+- Duración visual aproximada de 2 segundos.
+- Transición fluida hacia la pantalla principal.
+- Animaciones elegantes, sin movimientos exagerados.
+- Evitar tiempos de espera innecesarios.
+
+Durante la presentación, inicializar la base de datos, cargar las preferencias y establecer la conexión con la fuente de datos del mercado de forma asíncrona.
+
+La pantalla de inicio no debe quedar bloqueada si no existe conexión a Internet.
+
+### Logotipo personalizado
+
+El usuario proporcionará el diseño definitivo del logotipo de la aplicación.
+
+No generar, rediseñar, modificar ni sustituir el logotipo entregado.
+
+Respetar:
+
+- Colores originales.
+- Proporciones.
+- Transparencia.
+- Composición.
+- Identidad gráfica.
+- Calidad y resolución.
+
+Utilizar el recurso gráfico proporcionado en:
+
+- Pantalla de inicio.
+- Icono de la aplicación Android.
+- Encabezado principal, cuando sea apropiado.
+- Pantalla de información de la aplicación.
+
+Preparar los recursos gráficos necesarios para integrar el logotipo cuando sea entregado.
+
+Si todavía no se ha proporcionado el archivo, utilizar únicamente un espacio reservado claramente identificado como provisional.
+
+Implementar la pantalla mediante Android SplashScreen API y una pantalla de presentación personalizada en Jetpack Compose para mostrar la frase completa y las animaciones de marca.
+
+## 4. Pantalla principal: Mercado
+
+Diseñar una pantalla principal que permita comprender rápidamente el comportamiento de Bitcoin.
+
+### Encabezado
+
+- Nombre BTC Radar.
+- Logotipo personalizado proporcionado por el usuario.
+- Identificación del mercado BTC/USDT.
+- Indicador de conexión en tiempo real.
+- Hora de la última actualización.
+
+### Precio actual
+
+Mostrar en tamaño grande:
+
+- Precio actual.
+- Variación porcentual de las últimas 24 horas.
+- Variación monetaria.
+- Indicador visual de tendencia.
+
+Actualizar el precio automáticamente sin recargar la pantalla.
+
+Utilizar animaciones discretas de color verde o rojo cuando cambie el precio.
+
+### Gráfico financiero
+
+Implementar un gráfico interactivo de alta calidad utilizando Lightweight Charts de TradingView o una alternativa compatible con Android.
+
+El gráfico debe permitir:
+
+- Velas japonesas.
+- Gráfico de líneas.
+- Zoom mediante gestos.
+- Desplazamiento horizontal.
+- Cursor de precisión.
+- Consulta del precio en un punto específico.
+- Visualización OHLC.
+- Visualización de volumen.
+- Línea horizontal del precio actual.
+- Líneas horizontales correspondientes a las alarmas activas.
+- Visualización en pantalla completa.
+
+Las alarmas de subida deben aparecer como líneas verdes y las de bajada como líneas rojas, incluyendo su precio objetivo.
+
+Permitir crear una alarma seleccionando un nivel de precio directamente sobre el gráfico.
+
+Incluir selectores de rango temporal:
+
+- 15 minutos.
+- 1 hora.
+- 4 horas.
+- 24 horas.
+- 7 días.
+- 1 mes.
+- 3 meses.
+- 1 año.
+
+Seleccionar automáticamente una resolución de velas adecuada para cada rango temporal.
+
+Diferenciar correctamente el rango visible del intervalo de cada vela.
+
+El gráfico debe actualizarse con datos reales sin perder la posición ni el zoom seleccionado por el usuario.
+
+### Estadísticas del mercado
+
+Mostrar tarjetas compactas con:
+
+- Máximo de 24 horas.
+- Mínimo de 24 horas.
+- Precio de apertura.
+- Volumen negociado.
+- Variación porcentual.
+
+### Accesos rápidos
+
+Incluir:
+
+- Botón Crear alerta.
+- Cantidad de alertas activas.
+- Próxima alerta de subida.
+- Próxima alerta de bajada.
+- Botón para abrir el gráfico en pantalla completa.
+
+## 5. Pantalla de alertas
+
+Crear una pantalla dedicada a administrar todas las alarmas.
+
+Mostrar cada alarma en una tarjeta que incluya:
+
+- Tipo de alarma.
+- Precio objetivo.
+- Precio actual.
+- Distancia monetaria al objetivo.
+- Distancia porcentual al objetivo.
+- Fecha de creación.
+- Estado activo, pausado o alcanzado.
+- Interruptor para activar o desactivar.
+- Botón para editar.
+- Botón para eliminar.
+
+Ejemplos visuales de alarmas:
+
+- Alarma de bajada: $45,500.
+- Alarma de bajada: $43,000.
+- Alarma de subida: $48,000.
+- Alarma de subida: $50,000.
+
+Estos valores son únicamente ejemplos de interfaz. No deben utilizarse como recomendaciones ni alarmas predeterminadas.
+
+Permitir crear múltiples alarmas simultáneamente sin límites artificiales.
+
+Incluir filtros:
+
+- Todas.
+- Activas.
+- Subidas.
+- Bajadas.
+- Alcanzadas.
+- Pausadas.
+
+Permitir ordenar las alertas por proximidad al precio actual, fecha de creación y precio objetivo.
+
+## 6. Pantalla para crear y editar alertas
+
+Mostrar el precio actual de Bitcoin como referencia.
+
+Permitir seleccionar entre dos tipos de alarmas mediante tarjetas grandes y visualmente diferenciadas.
+
+### Alarma de subida
+
+Identificarla con color verde y una flecha ascendente.
+
+Enviar una notificación cuando Bitcoin alcance o supere el precio establecido por el usuario.
+
+### Alarma de bajada
+
+Identificarla con color rojo y una flecha descendente.
+
+Enviar una notificación cuando Bitcoin alcance o caiga por debajo del precio establecido por el usuario.
+
+### Configuración
+
+Incluir:
+
+- Nombre opcional de la alarma.
+- Campo numérico para escribir libremente el precio objetivo.
+- Soporte para valores decimales.
+- Distancia porcentual calculada automáticamente.
+- Distancia monetaria calculada automáticamente.
+- Activar sonido.
+- Activar vibración.
+- Notificación de alta prioridad.
+- Alarma de una sola ejecución.
+- Alarma repetitiva opcional.
+- Tiempo de espera entre notificaciones repetidas.
+
+Incluir un botón destacado para guardar la alarma.
+
+Validar los valores introducidos y advertir si el precio actual ya cumple la condición configurada.
+
+Permitir al usuario decidir si desea recibir una notificación inmediata en ese caso o esperar un nuevo cruce del precio.
+
+## 7. API pública de Binance
+
+Utilizar datos reales de mercado mediante la API pública de Binance.
+
+No solicitar API Keys, credenciales, cuentas de usuario ni permisos financieros.
+
+### URL base REST
+
+https://api.binance.com
+
+### Precio actual
+
+GET https://api.binance.com/api/v3/ticker/price?symbol=BTCUSDT
+
+### Estadísticas de las últimas 24 horas
+
+GET https://api.binance.com/api/v3/ticker/24hr?symbol=BTCUSDT
+
+### Historial de velas japonesas
+
+GET https://api.binance.com/api/v3/klines?symbol=BTCUSDT&interval=1m&limit=500
+
+Adaptar dinámicamente los parámetros interval, limit, startTime y endTime según el rango temporal seleccionado.
+
+### WebSocket de precio en tiempo real
+
+wss://stream.binance.com:9443/ws/btcusdt@ticker
+
+### WebSocket de operaciones individuales
+
+wss://stream.binance.com:9443/ws/btcusdt@trade
+
+Utilizar este flujo para detectar cruces de precio con mayor precisión mientras exista una conexión activa.
+
+### WebSocket de velas japonesas
+
+wss://stream.binance.com:9443/ws/btcusdt@kline_1m
+
+Adaptar el intervalo de las velas al gráfico seleccionado.
+
+Considerar también el puerto 443 como alternativa de conexión WebSocket cuando el puerto 9443 no esté disponible.
+
+### Documentación oficial
+
+https://developers.binance.com/docs/binance-spot-api-docs
+
+### Referencia visual del gráfico
+
+https://es.tradingview.com/symbols/BTCUSD/
+
+Utilizar TradingView como referencia visual y funcional, sin depender de scraping de su página web ni de servicios privados no autorizados.
+
+### Interpretación de los datos
+
+En el WebSocket ticker:
+
+- c: último precio negociado.
+- P: variación porcentual de 24 horas.
+- p: variación monetaria de 24 horas.
+- h: máximo de 24 horas.
+- l: mínimo de 24 horas.
+- o: precio de apertura.
+- v: volumen en BTC.
+- q: volumen en USDT.
+- E: tiempo del evento.
+
+En el WebSocket de operaciones:
+
+- p: precio de la operación.
+- q: cantidad negociada.
+- T: tiempo de la operación.
+
+Utilizar REST para cargar los datos iniciales y WebSocket para mantener actualizada la información.
+
+Identificar correctamente el mercado como BTC/USDT. USDT mantiene una referencia al dólar estadounidense, pero no es exactamente USD.
+
+Permitir opcionalmente seleccionar una fuente de BTC/USD real mediante una API pública compatible, como Coinbase.
+
+No mezclar precios de diferentes mercados dentro de una misma alarma.
+
+Cada alarma debe conservar la fuente y el mercado con los que fue creada.
+
+## 8. Gestión de conexiones en tiempo real
+
+Implementar:
+
+- Conexión WebSocket persistente mientras el monitoreo esté activo.
+- Reconexión automática.
+- Heartbeat y gestión de ping/pong.
+- Reconexión con espera progresiva.
+- Detección de pérdida de Internet.
+- Recuperación después de cambios entre Wi-Fi y datos móviles.
+- Recuperación ante el cierre periódico de conexiones de Binance.
+- Gestión eficiente de conexiones.
+- Respeto a los límites de solicitudes de Binance.
+- Detección de precios desactualizados.
+
+Evitar crear una conexión WebSocket independiente por cada alarma.
+
+Compartir una misma fuente de precios entre el gráfico y el motor de alarmas siempre que sea posible.
+
+Utilizar conexiones combinadas o suscripciones compartidas cuando sea apropiado.
+
+Mostrar estados claros:
+
+- Conectado.
+- Reconectando.
+- Sin Internet.
+- Datos desactualizados.
+- Monitoreo detenido.
+
+Nunca mostrar precios ficticios como si fueran datos reales.
+
+Si la conexión falla, mostrar el último precio conocido junto con su hora de actualización.
+
+## 9. Motor de alarmas
+
+Evaluar todas las alarmas activas cada vez que se reciba un nuevo precio válido.
+
+Utilizar comparaciones decimales precisas para evitar errores de redondeo.
+
+Para una alarma ascendente:
+
+- Detectar cuando el precio anterior estaba por debajo del objetivo y el precio actual alcanza o supera dicho objetivo.
+
+Para una alarma descendente:
+
+- Detectar cuando el precio anterior estaba por encima del objetivo y el precio actual alcanza o cae por debajo del objetivo.
+
+No exigir que el precio coincida exactamente con el valor objetivo, ya que puede saltar directamente de un precio a otro.
+
+Implementar:
+
+- Detección de cruces.
+- Prevención de notificaciones duplicadas.
+- Cooldown configurable.
+- Histéresis para alarmas repetitivas.
+- Persistencia del último estado.
+- Historial de activaciones.
+- Recuperación después de reiniciar la aplicación.
+
+Las alarmas de una sola ejecución deben pasar automáticamente al estado Alcanzada después de dispararse.
+
+Las alarmas repetitivas deben rearmarse cuando el precio vuelva al lado correspondiente del objetivo, respetando el cooldown y la histéresis.
+
+Si se pierde la conexión, no inventar cruces ocurridos durante ese período.
+
+Al reconectar, comprobar si el precio ya cumple la condición y, si corresponde, identificar la notificación como detectada después de una reconexión.
+
+## 10. Notificaciones nativas de Android
+
+Implementar notificaciones reales mediante:
+
+- NotificationManager.
+- NotificationCompat.
+- NotificationChannel.
+- Permisos de notificaciones según la versión de Android.
+- PendingIntent para abrir la aplicación.
+
+Crear canales independientes para:
+
+- Alarmas de subida.
+- Alarmas de bajada.
+- Estado del servicio de monitoreo.
+
+Las notificaciones de precio deben admitir alta prioridad, sonido y vibración, respetando la configuración del sistema y del usuario.
+
+Utilizar la identidad visual de Manulex y el icono de la aplicación en las notificaciones, respetando los requisitos de iconos monocromáticos de Android.
+
+### Ejemplo de notificación de bajada
+
+🔴 Bitcoin alcanzó tu límite inferior
+
+Precio objetivo: 45,500 USDT
+
+Precio actual: 45,482.30 USDT
+
+BTC ha cruzado tu nivel de alerta.
+
+Toca para visualizar el gráfico.
+
+### Ejemplo de notificación de subida
+
+🟢 Bitcoin alcanzó tu límite superior
+
+Precio objetivo: 48,000 USDT
+
+Precio actual: 48,025.50 USDT
+
+BTC ha superado tu nivel de alerta.
+
+Toca para visualizar el gráfico.
+
+Incluir acciones rápidas cuando sean compatibles:
+
+- Ver gráfico.
+- Ver alarma.
+- Desactivar alarma.
+- Silenciar.
+
+No utilizar cuadros de diálogo dentro de la aplicación como sustituto de las notificaciones reales de Android.
+
+## 11. Compatibilidad con smartwatches
+
+Las notificaciones deben poder reflejarse en relojes inteligentes vinculados al teléfono mediante el sistema habitual de notificaciones de Android.
+
+No desarrollar inicialmente una aplicación independiente para Wear OS.
+
+Utilizar las notificaciones estándar para facilitar la compatibilidad con:
+
+- Samsung Galaxy Watch.
+- OnePlus Watch.
+- Garmin.
+- Otros relojes compatibles con notificaciones de Android.
+
+Incluir una opción para enviar una notificación de prueba y verificar que llega tanto al teléfono como al reloj.
+
+Explicar que la recepción depende de los permisos y de la configuración de la aplicación complementaria del smartwatch.
+
+## 12. Monitoreo en segundo plano
+
+La aplicación debe intentar mantener el monitoreo cuando:
+
+- El usuario salga de la pantalla principal.
+- Abra otra aplicación.
+- Bloquee el teléfono.
+- Apague la pantalla.
+
+Implementar un Foreground Service de Android cuando esté permitido por la versión del sistema y exista un tipo de servicio apropiado para esta funcionalidad.
+
+Mostrar una notificación persistente discreta:
+
+BTC Radar activo
+
+Monitoreando Bitcoin · 3 alarmas activas
+
+Considerar:
+
+- Android Doze.
+- Restricciones de batería.
+- Optimización de batería.
+- Restricciones de ejecución en segundo plano.
+- Permisos de Android 13 y posteriores.
+- Requisitos de Foreground Services en Android 14 y posteriores.
+- Límites de duración aplicables a los servicios en versiones recientes de Android.
+- Restricciones de fabricantes como Samsung.
+- Reinicio del dispositivo.
+- Cierre forzado de la aplicación.
+
+Implementar WorkManager únicamente para tareas periódicas de recuperación o mantenimiento compatibles con sus restricciones.
+
+No utilizar WorkManager como sustituto de una conexión de precios en tiempo real.
+
+No utilizar AlarmManager para simular el monitoreo de precios.
+
+No declarar tipos de Foreground Service incorrectos para eludir las restricciones de Android.
+
+No afirmar que el monitoreo es permanente si Android ha detenido el servicio.
+
+Mostrar claramente cuándo las alarmas están siendo monitoreadas y cuándo no.
+
+Priorizar la fiabilidad sin consumir recursos innecesarios.
+
+## 13. Pantalla de ajustes
+
+Incluir las siguientes opciones:
+
+### Notificaciones
+
+- Activar sonidos.
+- Activar vibraciones.
+- Administrar canales de notificación.
+- Enviar notificación de prueba.
+- Verificar permisos.
+- Instrucciones para recibir alertas en el smartwatch.
+
+### Monitoreo
+
+- Activar o detener monitoreo.
+- Estado del servicio.
+- Estado de la conexión.
+- Última actualización.
+- Cantidad de alarmas activas.
+- Información sobre optimización de batería.
+
+### Apariencia
+
+- Modo oscuro AMOLED.
+- Modo claro opcional.
+- Gráfico de velas o líneas.
+- Formato de precios.
+- Cantidad de decimales.
+
+### Datos
+
+- Fuente de información.
+- Mercado seleccionado.
+- Historial de notificaciones.
+- Eliminar historial.
+
+### Integraciones opcionales
+
+- Telegram Bot.
+- Servidor NAS.
+- Firebase Cloud Messaging.
+
+Las integraciones deben ser opcionales y no impedir el funcionamiento independiente de la aplicación.
+
+### Acerca de la aplicación
+
+Mostrar:
+
+- Logotipo personalizado proporcionado por el usuario.
+- Nombre BTC Radar.
+- Frase destacada «Notificador by Manulex».
+- Versión de la aplicación.
+- Descripción de su propósito.
+- Fuente de los datos del mercado.
+- Licencias de las bibliotecas utilizadas.
+- Información sobre las limitaciones del monitoreo en segundo plano.
+
+Mantener una presentación visual consistente con la pantalla de inicio.
+
+## 14. Historial de notificaciones
+
+Crear una sección donde el usuario pueda consultar:
+
+- Fecha y hora de activación.
+- Tipo de alarma.
+- Precio objetivo.
+- Precio detectado.
+- Mercado utilizado.
+- Nombre de la alarma.
+
+Permitir eliminar registros individuales o limpiar todo el historial.
+
+Guardar el historial localmente.
+
+## 15. Navegación
+
+Implementar una barra inferior con tres secciones principales:
+
+- Mercado: icono de gráfico financiero.
+- Alertas: icono de campana.
+- Ajustes: icono de engranaje.
+
+La pantalla de creación de alarmas debe abrirse desde Mercado o Alertas.
+
+Mantener una navegación sencilla y consistente.
+
+Utilizar animaciones suaves entre pantallas, respetando las preferencias de accesibilidad y reducción de movimiento de Android.
+
+## 16. Almacenamiento local
+
+Utilizar Room Database para almacenar:
+
+- Alarmas.
+- Estados de las alarmas.
+- Historial de activaciones.
+- Último precio conocido.
+- Estado persistente del motor de alarmas.
+
+Las alarmas deben conservarse después de cerrar la aplicación o reiniciar el teléfono.
+
+Utilizar DataStore para almacenar:
+
+- Preferencias del usuario.
+- Configuración de apariencia.
+- Configuración de notificaciones.
+- Configuración del monitoreo.
+- Fuente de datos seleccionada.
+
+No requerir almacenamiento en la nube ni cuentas de usuario.
+
+## 17. Herramientas de desarrollo
+
+Utilizar preferentemente:
+
+- Kotlin.
+- Jetpack Compose.
+- Material Design 3.
+- Android Studio.
+- Android SplashScreen API.
+- Gradle Kotlin DSL.
+- Room Database.
+- DataStore.
+- OkHttp WebSocket.
+- Retrofit u OkHttp para REST.
+- Kotlin Coroutines.
+- StateFlow.
+- Arquitectura MVVM.
+- Navigation Compose.
+- WorkManager para mantenimiento.
+- Lightweight Charts mediante WebView.
+- Firebase Cloud Messaging como integración opcional.
+
+Organizar el proyecto mediante capas:
+
+- UI.
+- ViewModel.
+- Domain.
+- Repository.
+- Data.
+- Network.
+- Database.
+- Monitoring Service.
+- Notifications.
+
+Utilizar versiones compatibles de todas las dependencias.
+
+Mantener el código organizado, documentado y preparado para futuras actualizaciones.
+
+## 18. Rendimiento y seguridad
+
+La aplicación debe ser ligera y eficiente.
+
+Implementar:
+
+- Actualizaciones de interfaz eficientes.
+- Uso moderado de memoria.
+- Reconexión controlada.
+- Gestión correcta del ciclo de vida.
+- Liberación de recursos.
+- Conexiones HTTPS y WSS.
+- Validación de respuestas.
+- Manejo de errores.
+- Almacenamiento seguro de configuraciones sensibles opcionales.
+
+No almacenar credenciales financieras.
+
+No solicitar permisos innecesarios.
+
+No incluir publicidad, rastreadores ni analítica invasiva.
+
+No utilizar Gemini ni ninguna otra API de inteligencia artificial durante el funcionamiento normal de la aplicación.
+
+La aplicación debe funcionar directamente con las fuentes públicas del mercado, sin consumir tokens de IA.
+
+## 19. Integración futura con NAS
+
+Preparar la arquitectura para permitir opcionalmente conectar la aplicación a un NAS personal llamado ALEXNAS2 con:
+
+- OpenMediaVault.
+- Docker.
+- Portainer.
+- Tailscale.
+- 4 GB de RAM.
+
+El NAS podrá encargarse del monitoreo permanente cuando Android suspenda la aplicación.
+
+En una futura modalidad:
+
+- Python y FastAPI actuarán como backend.
+- Binance proporcionará los precios.
+- SQLite almacenará las alarmas.
+- Firebase Cloud Messaging enviará las notificaciones.
+- Telegram podrá actuar como canal alternativo.
+
+El NAS no será obligatorio para la primera versión.
+
+Las credenciales privadas de Firebase y los tokens de Telegram deberán permanecer en el servidor cuando corresponda, nunca incorporarse directamente al APK.
+
+No implementar servicios ficticios ni mostrar una integración como operativa si todavía no está configurada.
+
+## 20. Pruebas y validación
+
+Realizar pruebas de:
+
+- Pantalla de inicio.
+- Integración del logotipo personalizado.
+- Visualización correcta de la frase «Notificador by Manulex».
+- Conexión REST.
+- Conexión WebSocket.
+- Actualización de precios.
+- Carga de velas históricas.
+- Actualización del gráfico.
+- Creación de alarmas.
+- Edición de alarmas.
+- Eliminación de alarmas.
+- Cruces ascendentes.
+- Cruces descendentes.
+- Saltos de precio sobre el objetivo.
+- Prevención de notificaciones duplicadas.
+- Persistencia de alarmas.
+- Pérdida de conexión.
+- Reconexión automática.
+- Notificaciones nativas.
+- Permisos de Android.
+- Monitoreo con pantalla bloqueada.
+- Consumo de batería.
+- Adaptación a diferentes tamaños de pantalla.
+
+Crear un modo de prueba independiente que permita simular movimientos de precio para comprobar las alarmas sin esperar movimientos reales del mercado.
+
+Identificar claramente este modo como SIMULACIÓN y mantenerlo desactivado en producción.
+
+El modo de simulación no debe modificar el historial real ni disparar alarmas reales del usuario.
+
+## 21. Entregables finales
+
+Generar un proyecto Android completo que incluya:
+
+- Código fuente Kotlin.
+- Pantallas Jetpack Compose.
+- Archivos Gradle.
+- AndroidManifest.xml.
+- Recursos gráficos.
+- Estructura para incorporar el logotipo personalizado.
+- Icono adaptativo de Android basado en el diseño proporcionado.
+- Splash Screen personalizada.
+- Base de datos Room.
+- Cliente REST.
+- Cliente WebSocket.
+- Motor de alarmas.
+- Servicio de monitoreo.
+- Sistema de notificaciones.
+- Pruebas unitarias.
+- README.
+- Instrucciones de compilación.
+- Instrucciones de instalación.
+- Instrucciones para generar un APK.
+
+Si el entorno permite compilar Android, generar un APK instalable.
+
+Si el entorno no permite compilar aplicaciones Android nativas, generar todos los archivos de un proyecto compatible con Android Studio y explicar detalladamente cómo compilarlo externamente.
+
+No entregar únicamente una maqueta, una página web, una PWA o una interfaz con botones sin funcionalidad.
+
+## 22. Prioridades de implementación
+
+Desarrollar el proyecto en este orden:
+
+1. Estructura del proyecto Android.
+2. Identidad visual y pantalla de inicio.
+3. Integración del logotipo proporcionado.
+4. Conexión real a Binance.
+5. Visualización del precio actual.
+6. Gráfico interactivo.
+7. Creación y almacenamiento de alarmas.
+8. Detección de cruces de precio.
+9. Notificaciones nativas de Android.
+10. Monitoreo en segundo plano.
+11. Historial de alertas.
+12. Ajustes.
+13. Optimización visual y rendimiento.
+14. Integraciones opcionales.
+
+Priorizar siempre la funcionalidad real sobre las animaciones y elementos decorativos.
+
+El resultado debe ser una aplicación Android profesional, sencilla y funcional que permita al usuario dejar de revisar constantemente el precio de Bitcoin y recibir una notificación cuando alcance cualquiera de sus precios objetivo.
+
+La aplicación debe tener una identidad propia y reconocible, destacando desde su inicio el logotipo personalizado y la frase:
+
+**Notificador by Manulex**
+
+Documentar las limitaciones reales del monitoreo en segundo plano y cualquier componente que no haya podido ser compilado o probado.
+
+No afirmar que una funcionalidad está operativa si no ha sido implementada o validada.

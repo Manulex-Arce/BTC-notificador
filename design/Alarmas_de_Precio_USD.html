@@ -1,0 +1,419 @@
+<!DOCTYPE html><html lang="es"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Alarmas de Precio USD — BitPulse</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="d1e2e5796ddb4cc9===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#FFB874',
+        'on-primary': '#4B2800',
+        'primary-container': '#F7931A',
+        'on-primary-container': '#2D1600',
+        'secondary': '#4AE176',
+        'on-secondary': '#003915',
+        'secondary-container': '#21C45D',
+        'on-secondary-container': '#002109',
+        'tertiary': '#86CFFF',
+        'on-tertiary': '#00344C',
+        'error': '#FFB4AB',
+        'on-error': '#690005',
+        'error-container': '#93000A',
+        'on-error-container': '#FFDAD6',
+        'bull': '#21C45D',
+        'bear': '#FF5449',
+        'surface': '#000000',
+        'surface-container-lowest': '#000000',
+        'surface-container-low': '#0B0D12',
+        'surface-container': '#12151C',
+        'surface-container-high': '#1B1F28',
+        'surface-container-highest': '#262B36',
+        'on-surface': '#E0E2EF',
+        'on-surface-variant': '#A9ABB7',
+        'outline': '#747782',
+        'outline-variant': '#232732',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Wix Madefor Display"', 'sans-serif'],
+        'headline': ['"Wix Madefor Display"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg-mobile': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-md': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Spline+Sans+Mono:wght@500&amp;family=Wix+Madefor+Display:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-screen w-full max-w-md mx-auto bg-surface flex flex-col justify-between pb-24">
+
+    <!-- Top App Header (Shared Shell) -->
+    <header class="sticky top-0 z-20 bg-surface border-b border-outline-variant px-page-margin py-gutter-md flex items-center justify-between gap-gutter-sm">
+      <div class="flex items-center gap-gutter-sm">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrDCSvUIyWIIibx0rg8H3gvoV7ewpWqv7dvLYX0iOE4ZcIKb_dzMapNlRQbn2OcGBs277zE62I3CBXuFvTdixAwD3E1nk8PRKW6sVNtmcOckfusRzssKRxySKJCAnUOsZmVwDfCM4kuJvMJNdeWgfNgIdY4-bgeKZwV2jt1X8RsD5Jl97XdSne95Ep8tIYwoa7-jzHAN3-Z3QhZpLFhL4hpLnj3M3e4dzT5MfymRKTRHj9UGISXPzRGhDOM" alt="Notificador by Manulex" class="w-10 h-10 rounded-md object-cover shrink-0" data-stitch-original-src="5f3f292a7e27aba3===../../uploads/notificador-manulex-49abf4.webp">
+        <div class="flex flex-col">
+          <span class="font-headline text-title-md text-on-surface" data-design-text-token="title-md">Alarmas USD</span>
+          <span class="font-label text-label-sm text-secondary tabular-nums" data-design-text-token="label-sm">BTC $46,250.80 (+1.24%)</span>
+        </div>
+      </div>
+
+      <a href="../bitcoin-radar/BitcoinRadar.html" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="Ver gráfico de Bitcoin" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-surface-container-high text-on-surface border border-outline-variant transition-colors duration-state-change ease-state-change hover:bg-surface-container-highest">
+        <span class="material-symbols-outlined text-title-md">show_chart</span>
+      </a>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 px-page-margin py-gutter-lg flex flex-col gap-gutter-lg">
+
+      <!-- Alert Creator Form -->
+      <section class="flex flex-col gap-gutter-md" aria-label="Configurar nueva alarma en USD">
+        <div class="flex flex-col gap-gutter-xs">
+          <h1 class="font-headline text-headline-lg-mobile text-on-surface" data-design-text-token="headline-lg-mobile">Crear alarma de precio</h1>
+          <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
+            Elige si quieres aviso por subida o bajada y define el monto exacto en dólares.
+          </p>
+        </div>
+
+        <!-- Direction Selector: Subida vs Bajada -->
+        <div class="grid grid-cols-2 gap-gutter-sm" role="group" aria-label="Tipo de alarma">
+          <button id="dir-up-btn" type="button" aria-pressed="true" class="flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-md bg-surface-container-highest border border-secondary text-secondary font-label text-label-lg transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">trending_up</span>
+            <span data-design-text-token="label-lg">Si sube de</span>
+          </button>
+          <button id="dir-down-btn" type="button" aria-pressed="false" class="flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-md bg-surface-container border border-outline-variant text-on-surface-variant font-label text-label-lg transition-colors duration-state-change ease-state-change hover:text-on-surface">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">trending_down</span>
+            <span data-design-text-token="label-lg">Si baja de</span>
+          </button>
+        </div>
+
+        <!-- Target USD Input -->
+        <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="w-full flex flex-col gap-gutter-xs">
+          <span id="target-label" class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Monto objetivo de subida (USD)</span>
+          <div class="relative flex items-center">
+            <span id="target-icon" class="material-symbols-outlined text-secondary text-title-md absolute left-gutter-md pointer-events-none" aria-hidden="true">trending_up</span>
+            <input id="target-price-input" type="text" inputmode="decimal" value="47500" placeholder="Ej. 47500" class="w-full pl-gutter-xl pr-16 py-gutter-md rounded-md bg-surface-container-low border border-outline-variant text-on-surface font-mono text-mono-md tabular-nums placeholder:text-on-surface-variant focus:border-primary focus:ring-0">
+            <span class="absolute right-gutter-md font-label text-label-sm text-on-surface-variant pointer-events-none" data-design-text-token="label-sm">USD</span>
+          </div>
+        </label>
+
+        <!-- Quick Percentage Adjustment Chips -->
+        <div class="grid grid-cols-4 gap-gutter-sm" aria-label="Ajuste rápido porcentual">
+          <button data-component-id="chip-with-icon" data-component-type="chip" data-component-variant="with-icon" data-pct="-0.10" type="button" class="pct-chip inline-flex items-center justify-center gap-gutter-xs px-gutter-sm py-gutter-sm rounded-full bg-surface-container-high text-on-surface border border-outline-variant font-label text-label-sm tabular-nums hover:bg-surface-container-highest">
+            <span class="material-symbols-outlined text-error text-label-lg" aria-hidden="true">remove_circle</span>
+            <span data-design-text-token="label-sm">10%</span>
+          </button>
+          <button data-component-id="chip-with-icon" data-component-type="chip" data-component-variant="with-icon" data-pct="-0.01" type="button" class="pct-chip inline-flex items-center justify-center gap-gutter-xs px-gutter-sm py-gutter-sm rounded-full bg-surface-container-high text-on-surface border border-outline-variant font-label text-label-sm tabular-nums hover:bg-surface-container-highest">
+            <span class="material-symbols-outlined text-error text-label-lg" aria-hidden="true">remove_circle</span>
+            <span data-design-text-token="label-sm">1%</span>
+          </button>
+          <button data-component-id="chip-with-icon" data-component-type="chip" data-component-variant="with-icon" data-pct="0.01" type="button" class="pct-chip inline-flex items-center justify-center gap-gutter-xs px-gutter-sm py-gutter-sm rounded-full bg-surface-container-high text-on-surface border border-outline-variant font-label text-label-sm tabular-nums hover:bg-surface-container-highest">
+            <span class="material-symbols-outlined text-secondary text-label-lg" aria-hidden="true">add_circle</span>
+            <span data-design-text-token="label-sm">1%</span>
+          </button>
+          <button data-component-id="chip-with-icon" data-component-type="chip" data-component-variant="with-icon" data-pct="0.10" type="button" class="pct-chip inline-flex items-center justify-center gap-gutter-xs px-gutter-sm py-gutter-sm rounded-full bg-surface-container-high text-on-surface border border-outline-variant font-label text-label-sm tabular-nums hover:bg-surface-container-highest">
+            <span class="material-symbols-outlined text-secondary text-label-lg" aria-hidden="true">add_circle</span>
+            <span data-design-text-token="label-sm">10%</span>
+          </button>
+        </div>
+
+        <!-- Frequency & Android Notification Channel -->
+        <div class="p-gutter-md rounded-lg bg-surface-container-low border border-outline-variant flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Frecuencia</span>
+            <div class="flex items-center gap-gutter-sm">
+              <button id="freq-once-btn" type="button" aria-pressed="true" class="px-gutter-md py-gutter-xs rounded-full bg-surface-container-highest text-secondary border border-secondary font-label text-label-sm">
+                <span data-design-text-token="label-sm">Una vez</span>
+              </button>
+              <button id="freq-repeat-btn" type="button" aria-pressed="false" class="px-gutter-md py-gutter-xs rounded-full bg-surface-container-high text-on-surface-variant border border-outline-variant font-label text-label-sm hover:text-on-surface">
+                <span data-design-text-token="label-sm">Repetir</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between gap-gutter-md pt-gutter-sm border-t border-outline-variant">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-secondary text-title-md" aria-hidden="true">phone_android</span>
+              <div class="flex flex-col">
+                <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Notificación push de Android</span>
+                <span id="android-preview-copy" class="font-body text-label-sm text-on-surface-variant tabular-nums" data-design-text-token="label-sm">Avisar una vez cuando 1 BTC supere $72,000 USD</span>
+              </div>
+            </div>
+            <input id="android-push-toggle" type="checkbox" checked aria-label="Activar notificación push de Android" class="w-5 h-5 rounded-sm bg-surface-container-high border-outline-variant text-secondary-container focus:ring-0">
+          </div>
+        </div>
+
+        <!-- Primary Create CTA -->
+        <button id="add-alert-btn" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-md rounded-md bg-secondary-container text-on-secondary-container font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-secondary">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">add_alert</span>
+          <span data-design-text-token="label-lg">Crear alarma en USD</span>
+        </button>
+      </section>
+
+      <!-- Active Alerts List -->
+      <section class="flex flex-col gap-gutter-sm" aria-label="Alarmas activas">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <h2 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Alarmas activas</h2>
+          <span id="alerts-count" class="font-label text-label-sm text-on-surface-variant tabular-nums" data-design-text-token="label-sm">2 activas</span>
+        </div>
+
+        <div id="alerts-list" class="flex flex-col gap-gutter-sm">
+          <!-- Alert 1: Upward -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="alert-item p-gutter-md rounded-lg bg-surface-container border border-outline-variant flex items-center justify-between gap-gutter-md">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-secondary text-title-md" aria-hidden="true">arrow_drop_up</span>
+              <div class="flex flex-col gap-gutter-xs">
+                <h3 class="font-title text-title-md text-on-surface tabular-nums" data-design-text-token="title-md">Sube de $47,500 USD</h3>
+                <p class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Notificación Android · Una vez</p>
+              </div>
+            </div>
+            <footer class="flex items-center gap-gutter-xs">
+              <button type="button" aria-label="Editar alarma de subida $47,500" class="edit-alert-btn p-gutter-xs rounded-sm text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high">
+                <span class="material-symbols-outlined text-title-md">edit</span>
+              </button>
+              <button type="button" aria-label="Eliminar alarma de subida $47,500" class="delete-alert-btn p-gutter-xs rounded-sm text-on-surface-variant hover:text-error hover:bg-surface-container-high">
+                <span class="material-symbols-outlined text-title-md">delete</span>
+              </button>
+            </footer>
+          </article>
+
+          <!-- Alert 2: Downward -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="alert-item p-gutter-md rounded-lg bg-surface-container border border-outline-variant flex items-center justify-between gap-gutter-md">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-error text-title-md" aria-hidden="true">arrow_drop_down</span>
+              <div class="flex flex-col gap-gutter-xs">
+                <h3 class="font-title text-title-md text-on-surface tabular-nums" data-design-text-token="title-md">Baja de $45,000 USD</h3>
+                <p class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Notificación Android · Repetir</p>
+              </div>
+            </div>
+            <footer class="flex items-center gap-gutter-xs">
+              <button type="button" aria-label="Editar alarma de bajada $45,000" class="edit-alert-btn p-gutter-xs rounded-sm text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high">
+                <span class="material-symbols-outlined text-title-md">edit</span>
+              </button>
+              <button type="button" aria-label="Eliminar alarma de bajada $45,000" class="delete-alert-btn p-gutter-xs rounded-sm text-on-surface-variant hover:text-error hover:bg-surface-container-high">
+                <span class="material-symbols-outlined text-title-md">delete</span>
+              </button>
+            </footer>
+          </article>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Bottom Navigation Bar (Shared Shell) -->
+    <nav class="fixed bottom-0 left-0 right-0 z-30 max-w-md mx-auto bg-surface border-t border-outline-variant px-gutter-lg py-gutter-sm grid grid-cols-3 gap-gutter-sm" aria-label="Navegación principal">
+      <a href="../bitcoin-radar/BitcoinRadar.html" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs rounded-md text-on-surface-variant hover:text-on-surface">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">show_chart</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Gráfico</span>
+      </a>
+      <a href="PriceAlerts.html" aria-current="page" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs rounded-md text-primary-container">
+        <span class="material-symbols-outlined text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">notifications_active</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Alertas</span>
+      </a>
+      <a href="../notification-settings/NotificationSettings.html" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs rounded-md text-on-surface-variant hover:text-on-surface">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">settings</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Ajustes</span>
+      </a>
+    </nav>
+
+  </div>
+
+  <script>
+    (function () {
+      const CURRENT_BTC = 46250.80;
+      let direction = 'up';
+      let frequency = 'Una vez';
+
+      const dirUpBtn = document.getElementById('dir-up-btn');
+      const dirDownBtn = document.getElementById('dir-down-btn');
+      const targetLabel = document.getElementById('target-label');
+      const targetIcon = document.getElementById('target-icon');
+      const targetInput = document.getElementById('target-price-input');
+      const freqOnceBtn = document.getElementById('freq-once-btn');
+      const freqRepeatBtn = document.getElementById('freq-repeat-btn');
+      const previewCopy = document.getElementById('android-preview-copy');
+      const addBtn = document.getElementById('add-alert-btn');
+      const alertsList = document.getElementById('alerts-list');
+      const alertsCount = document.getElementById('alerts-count');
+
+      function formatUsd(val) {
+        const num = Number(String(val).replace(/[^0-9.]/g, ''));
+        if (!Number.isFinite(num) || num <= 0) return '47,500';
+        return Math.round(num).toLocaleString('en-US');
+      }
+
+      function updatePreview() {
+        const formatted = formatUsd(targetInput.value);
+        const verb = direction === 'up' ? 'supere' : 'baje de';
+        const freqText = frequency === 'Una vez' ? 'una vez' : 'cada vez';
+        previewCopy.textContent = 'Avisar ' + freqText + ' cuando 1 BTC ' + verb + ' $' + formatted + ' USD';
+      }
+
+      function setDirection(nextDir) {
+        direction = nextDir;
+        if (direction === 'up') {
+          dirUpBtn.setAttribute('aria-pressed', 'true');
+          dirUpBtn.className = 'flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-md bg-surface-container-highest border border-secondary text-secondary font-label text-label-lg transition-colors duration-state-change ease-state-change';
+          dirDownBtn.setAttribute('aria-pressed', 'false');
+          dirDownBtn.className = 'flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-md bg-surface-container border border-outline-variant text-on-surface-variant font-label text-label-lg transition-colors duration-state-change ease-state-change hover:text-on-surface';
+          targetLabel.textContent = 'Monto objetivo de subida (USD)';
+          targetIcon.textContent = 'trending_up';
+          targetIcon.classList.remove('text-error');
+          targetIcon.classList.add('text-secondary');
+          if (targetInput.value === '45000') targetInput.value = '47500';
+        } else {
+          dirDownBtn.setAttribute('aria-pressed', 'true');
+          dirDownBtn.className = 'flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-md bg-surface-container-highest border border-error text-error font-label text-label-lg transition-colors duration-state-change ease-state-change';
+          dirUpBtn.setAttribute('aria-pressed', 'false');
+          dirUpBtn.className = 'flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-md bg-surface-container border border-outline-variant text-on-surface-variant font-label text-label-lg transition-colors duration-state-change ease-state-change hover:text-on-surface';
+          targetLabel.textContent = 'Monto objetivo de bajada (USD)';
+          targetIcon.textContent = 'trending_down';
+          targetIcon.classList.remove('text-secondary');
+          targetIcon.classList.add('text-error');
+          if (targetInput.value === '47500') targetInput.value = '45000';
+        }
+        updatePreview();
+      }
+
+      dirUpBtn.addEventListener('click', () => setDirection('up'));
+      dirDownBtn.addEventListener('click', () => setDirection('down'));
+      targetInput.addEventListener('input', updatePreview);
+
+      document.querySelectorAll('.pct-chip').forEach((chip) => {
+        chip.addEventListener('click', () => {
+          const pct = parseFloat(chip.getAttribute('data-pct'));
+          const nextPrice = Math.round(CURRENT_BTC * (1 + pct));
+          targetInput.value = String(nextPrice);
+          setDirection(pct >= 0 ? 'up' : 'down');
+        });
+      });
+
+      function setFreq(nextFreq) {
+        frequency = nextFreq;
+        if (frequency === 'Una vez') {
+          freqOnceBtn.setAttribute('aria-pressed', 'true');
+          freqOnceBtn.className = 'px-gutter-md py-gutter-xs rounded-full bg-surface-container-highest text-secondary border border-secondary font-label text-label-sm';
+          freqRepeatBtn.setAttribute('aria-pressed', 'false');
+          freqRepeatBtn.className = 'px-gutter-md py-gutter-xs rounded-full bg-surface-container-high text-on-surface-variant border border-outline-variant font-label text-label-sm hover:text-on-surface';
+        } else {
+          freqRepeatBtn.setAttribute('aria-pressed', 'true');
+          freqRepeatBtn.className = 'px-gutter-md py-gutter-xs rounded-full bg-surface-container-highest text-secondary border border-secondary font-label text-label-sm';
+          freqOnceBtn.setAttribute('aria-pressed', 'false');
+          freqOnceBtn.className = 'px-gutter-md py-gutter-xs rounded-full bg-surface-container-high text-on-surface-variant border border-outline-variant font-label text-label-sm hover:text-on-surface';
+        }
+        updatePreview();
+      }
+
+      freqOnceBtn.addEventListener('click', () => setFreq('Una vez'));
+      freqRepeatBtn.addEventListener('click', () => setFreq('Repetir'));
+
+      function updateCount() {
+        const total = alertsList.querySelectorAll('.alert-item').length;
+        alertsCount.textContent = total + (total === 1 ? ' activa' : ' activas');
+      }
+
+      alertsList.addEventListener('click', (e) => {
+        const delBtn = e.target.closest('.delete-alert-btn');
+        if (delBtn) {
+          const card = delBtn.closest('.alert-item');
+          if (card) {
+            card.remove();
+            updateCount();
+          }
+        }
+      });
+
+      addBtn.addEventListener('click', () => {
+        const formatted = formatUsd(targetInput.value);
+        const isUp = direction === 'up';
+        const iconName = isUp ? 'arrow_drop_up' : 'arrow_drop_down';
+        const iconColor = isUp ? 'text-secondary' : 'text-error';
+        const titleText = (isUp ? 'Sube de $' : 'Baja de $') + formatted + ' USD';
+
+        const card = document.createElement('article');
+        card.setAttribute('data-component-id', 'card-action');
+        card.setAttribute('data-component-type', 'card');
+        card.setAttribute('data-component-variant', 'action');
+        card.className = 'alert-item p-gutter-md rounded-lg bg-surface-container border border-outline-variant flex items-center justify-between gap-gutter-md';
+
+        card.innerHTML =
+          '<div class="flex items-center gap-gutter-sm">' +
+            '<span class="material-symbols-outlined ' + iconColor + ' text-title-md" aria-hidden="true">' + iconName + '</span>' +
+            '<div class="flex flex-col gap-gutter-xs">' +
+              '<h3 class="font-title text-title-md text-on-surface tabular-nums" data-design-text-token="title-md">' + titleText + '</h3>' +
+              '<p class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Notificación Android · ' + frequency + '</p>' +
+            '</div>' +
+          '</div>' +
+          '<footer class="flex items-center gap-gutter-xs">' +
+            '<button type="button" aria-label="Editar alarma" class="edit-alert-btn p-gutter-xs rounded-sm text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high">' +
+              '<span class="material-symbols-outlined text-title-md">edit</span>' +
+            '</button>' +
+            '<button type="button" aria-label="Eliminar alarma" class="delete-alert-btn p-gutter-xs rounded-sm text-on-surface-variant hover:text-error hover:bg-surface-container-high">' +
+              '<span class="material-symbols-outlined text-title-md">delete</span>' +
+            '</button>' +
+          '</footer>';
+
+        alertsList.prepend(card);
+        updateCount();
+      });
+
+      updatePreview();
+    })();
+  </script>
+
+
+</body></html>

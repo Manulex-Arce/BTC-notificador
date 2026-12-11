@@ -1,0 +1,186 @@
+<resources>
+    <string name="app_name">BTC Radar</string>
+    <string name="brand_btc">BTC</string>
+    <string name="brand_radar">Radar</string>
+    <string name="brand_byline_prefix">Notificador by </string>
+    <string name="brand_byline_author">Manulex</string>
+    <string name="brand_logo_cd">Logotipo de Notificador by Manulex</string>
+
+    <!-- Navigation -->
+    <string name="nav_chart">Gráfico</string>
+    <string name="nav_alerts">Alertas</string>
+    <string name="nav_settings">Ajustes</string>
+
+    <!-- Connection Status -->
+    <string name="status_connected">En vivo</string>
+    <string name="status_polling">Periódico</string>
+    <string name="status_connecting">Conectando</string>
+    <string name="status_reconnecting">Reconectando</string>
+    <string name="status_offline">Sin red</string>
+    <string name="status_stale">Desactualizado</string>
+    <string name="status_stopped">Detenido</string>
+    <string name="status_simulation">Simulación</string>
+
+    <!-- Chart Screen -->
+    <string name="asset_name_bitcoin">Bitcoin</string>
+    <string name="chart_mode_candles">Velas</string>
+    <string name="chart_mode_line">Línea</string>
+    <string name="chart_mode_toggle_cd">Cambiar modo de gráfico entre velas y línea</string>
+    <string name="chart_fullscreen_cd">Abrir gráfico en pantalla completa</string>
+    <string name="chart_exit_fullscreen_cd">Salir de pantalla completa</string>
+    <string name="chart_refresh_cd">Actualizar datos de mercado</string>
+    <string name="chart_last_24h">últimas 24 h</string>
+    <string name="chart_high_24h">Máximo 24 h</string>
+    <string name="chart_low_24h">Mínimo 24 h</string>
+    <string name="chart_open_24h">Apertura</string>
+    <string name="chart_volume_24h">Vol. 24 h</string>
+    <string name="chart_updated_at">Act. %1$s</string>
+    <string name="chart_create_alert_cta">Crear alerta de precio</string>
+    <string name="chart_active_alerts_row">Alertas activas</string>
+    <string name="chart_loading">Cargando cotización real…</string>
+    <string name="chart_error_no_data">No se pudo conectar con la fuente de mercado. Verifica tu conexión e inténtalo de nuevo.</string>
+    <string name="chart_retry">Reintentar</string>
+    <string name="chart_tap_hint">Mantén pulsado o toca el gráfico para consultar OHLC</string>
+    <string name="chart_quick_alert_at">Alerta en %1$s</string>
+    <string name="chart_next_up">Próx. subida: %1$s</string>
+    <string name="chart_next_down">Próx. bajada: %1$s</string>
+    <string name="chart_sim_banner">MODO SIMULACIÓN · Los precios de prueba no afectan tus alarmas ni el historial real</string>
+
+    <!-- Alerts Screen -->
+    <string name="alerts_header_title">Alarmas USD</string>
+    <string name="alerts_view_chart_cd">Ver gráfico de Bitcoin</string>
+    <string name="alerts_create_title">Crear alarma de precio</string>
+    <string name="alerts_edit_title">Editar alarma de precio</string>
+    <string name="alerts_create_subtitle">Elige si quieres aviso por subida o bajada y define el monto exacto en dólares.</string>
+    <string name="alerts_dir_up">Si sube de</string>
+    <string name="alerts_dir_down">Si baja de</string>
+    <string name="alerts_target_label_up">Monto objetivo de subida (%1$s)</string>
+    <string name="alerts_target_label_down">Monto objetivo de bajada (%1$s)</string>
+    <string name="alerts_target_placeholder">Ej. 95000</string>
+    <string name="alerts_optional_name">Nombre opcional (ej. Resistencia clave)</string>
+    <string name="alerts_frequency_label">Frecuencia</string>
+    <string name="alerts_freq_once">Una vez</string>
+    <string name="alerts_freq_repeat">Repetir</string>
+    <string name="alerts_cooldown_label">Espera mínima</string>
+    <string name="alerts_android_push_title">Notificación push de Android</string>
+    <string name="alerts_android_push_cd">Activar notificación push de Android</string>
+    <string name="alerts_create_cta">Crear alarma en %1$s</string>
+    <string name="alerts_save_cta">Guardar cambios</string>
+    <string name="alerts_cancel_edit">Cancelar edición</string>
+    <string name="alerts_list_title">Alarmas activas</string>
+    <string name="alerts_list_all_title">Tus alarmas</string>
+    <string name="alerts_count_one">1 activa</string>
+    <string name="alerts_count_many">%1$d activas</string>
+    <string name="alerts_empty_title">Sin alarmas en esta vista</string>
+    <string name="alerts_empty_subtitle">Crea tu primera alarma de subida o bajada arriba para recibir notificaciones nativas cuando Bitcoin cruce tu precio objetivo.</string>
+    <string name="alerts_condition_met_title">El precio actual ya cumple esta condición</string>
+    <string name="alerts_condition_met_wait">Esperar nuevo cruce</string>
+    <string name="alerts_condition_met_now">Avisar ahora y guardar</string>
+    <string name="alerts_invalid_price">Introduce un precio objetivo válido mayor que cero.</string>
+    <string name="alerts_status_active">Activa</string>
+    <string name="alerts_status_paused">Pausada</string>
+    <string name="alerts_status_triggered">Alcanzada</string>
+    <string name="alerts_edit_cd">Editar alarma</string>
+    <string name="alerts_delete_cd">Eliminar alarma</string>
+    <string name="alerts_toggle_cd">Activar o pausar alarma</string>
+    <string name="alerts_sort_cd">Ordenar alarmas</string>
+    <string name="alerts_filter_all">Todas</string>
+    <string name="alerts_filter_active">Activas</string>
+    <string name="alerts_filter_up">Subidas</string>
+    <string name="alerts_filter_down">Bajadas</string>
+    <string name="alerts_filter_triggered">Alcanzadas</string>
+    <string name="alerts_filter_paused">Pausadas</string>
+    <string name="alerts_sort_proximity">Proximidad</string>
+    <string name="alerts_sort_newest">Recientes</string>
+    <string name="alerts_sort_price">Precio</string>
+    <string name="alerts_deleted_snackbar">Alarma eliminada</string>
+    <string name="alerts_undo">Deshacer</string>
+    <string name="alerts_saved_snackbar">Alarma guardada</string>
+    <string name="alerts_updated_snackbar">Alarma actualizada</string>
+
+    <!-- Settings Screen -->
+    <string name="settings_header_title">Notificaciones</string>
+    <string name="settings_header_subtitle">Canales Android</string>
+    <string name="settings_perm_active_title">Permisos Android activos</string>
+    <string name="settings_perm_active_sub">Avisos habilitados en segundo plano</string>
+    <string name="settings_perm_inactive_title">Permisos de notificación desactivados</string>
+    <string name="settings_perm_inactive_sub">Actívalos para recibir alarmas con la pantalla bloqueada y en tu reloj</string>
+    <string name="settings_perm_grant_cta">Activar permisos</string>
+    <string name="settings_test_push_cta">Probar notificación Android</string>
+    <string name="settings_behavior_title">Comportamiento de aviso</string>
+    <string name="settings_sound_title">Sonido de alarma</string>
+    <string name="settings_sound_sub">Tono fuerte al cruzar el umbral USD</string>
+    <string name="settings_vibration_title">Vibración intensa</string>
+    <string name="settings_vibration_sub">Patrón doble en alertas de subida o bajada</string>
+    <string name="settings_lockscreen_title">Mostrar en pantalla bloqueada</string>
+    <string name="settings_lockscreen_sub">Prioridad alta en Android</string>
+    <string name="settings_quiet_hours_title">Silencio nocturno</string>
+    <string name="settings_quiet_hours_sub">Pausar avisos de 23:00 a 07:00</string>
+    <string name="settings_monitoring_freq_title">Frecuencia de monitoreo</string>
+    <string name="settings_freq_realtime">Tiempo real</string>
+    <string name="settings_freq_1m">Cada 1 min</string>
+    <string name="settings_freq_5m">Cada 5 min</string>
+    <string name="settings_system_title">Monitoreo y datos</string>
+    <string name="settings_bg_service_title">Servicio en segundo plano</string>
+    <string name="settings_bg_service_running">Activo · Notificación persistente visible</string>
+    <string name="settings_bg_service_stopped">Detenido · Solo evalúa con la app abierta</string>
+    <string name="settings_source_title">Fuente de mercado</string>
+    <string name="settings_theme_title">Tema oscuro AMOLED</string>
+    <string name="settings_theme_sub">Fondo negro puro #000000</string>
+    <string name="settings_channels_title">Canales del sistema Android</string>
+    <string name="settings_channels_sub">Ajustar tono y prioridad en Android</string>
+    <string name="settings_battery_title">Optimización de batería</string>
+    <string name="settings_battery_sub">Evita que Android pause el servicio en Doze</string>
+    <string name="settings_history_title">Historial de activaciones</string>
+    <string name="settings_history_sub">%1$d registros guardados localmente</string>
+    <string name="settings_sim_title">Modo de simulación (Pruebas)</string>
+    <string name="settings_sim_sub">Prueba cruces de precio sin tocar datos reales</string>
+    <string name="settings_about_title">Acerca de BTC Radar</string>
+    <string name="settings_about_sub">Notificador by Manulex · v1.0</string>
+    <string name="settings_mute_all">Silenciar todas las alarmas</string>
+    <string name="settings_unmute_all">Reactivar todas las alarmas</string>
+    <string name="settings_test_banner_header">Notificador · Ahora</string>
+    <string name="settings_test_banner_close_cd">Cerrar vista previa</string>
+    <string name="settings_sim_price_label">Precio simulado (%1$s)</string>
+    <string name="settings_sim_apply">Evaluar precio</string>
+
+    <!-- History Screen -->
+    <string name="history_title">Historial de alertas</string>
+    <string name="history_back_cd">Volver a ajustes</string>
+    <string name="history_clear_all">Vaciar</string>
+    <string name="history_clear_dialog_title">¿Eliminar todo el historial?</string>
+    <string name="history_clear_dialog_body">Esta acción borra todos los registros de activaciones almacenados en este dispositivo.</string>
+    <string name="history_clear_confirm">Eliminar todo</string>
+    <string name="history_cancel">Cancelar</string>
+    <string name="history_empty_title">Aún no hay activaciones</string>
+    <string name="history_empty_sub">Cuando Bitcoin cruce una de tus alarmas reales, el registro quedará guardado aquí.</string>
+    <string name="history_reconnected_badge">Tras reconexión</string>
+
+    <!-- About Sheet -->
+    <string name="about_description">Monitor ligero e independiente de Bitcoin en tiempo real con alarmas de precio personalizadas y notificaciones nativas de Android. Sin cuentas de usuario, sin suscripciones y sin servicios de nube ni IA.</string>
+    <string name="about_sources_title">Fuentes de mercado públicas</string>
+    <string name="about_sources_body">Binance Spot API / WebSocket (BTC/USDT, con respaldo automático en Binance US si la región restringe el acceso) y Coinbase Exchange public API (BTC/USD). Cada alarma conserva siempre el mercado en el que fue creada.</string>
+    <string name="about_watch_title">Smartwatches compatibles</string>
+    <string name="about_watch_body">Las notificaciones estándar de Android se reflejan automáticamente en Galaxy Watch, OnePlus Watch, Garmin y otros relojes vinculados. Asegúrate de activar BTC Radar en la app complementaria de tu reloj.</string>
+    <string name="about_bg_title">Limitaciones en segundo plano</string>
+    <string name="about_bg_body">Android Doze, los modos de ahorro de batería del fabricante y el cierre forzado pueden suspender el servicio en segundo plano. Usa «Optimización de batería» para mejorar la continuidad.</string>
+    <string name="about_close">Cerrar</string>
+
+    <!-- Notification Channels & Copy -->
+    <string name="channel_up_name">Alarmas de subida</string>
+    <string name="channel_up_desc">Avisos cuando Bitcoin alcanza o supera un precio objetivo</string>
+    <string name="channel_down_name">Alarmas de bajada</string>
+    <string name="channel_down_desc">Avisos cuando Bitcoin alcanza o cae por debajo de un precio objetivo</string>
+    <string name="channel_service_name">Estado del monitoreo</string>
+    <string name="channel_service_desc">Notificación persistente discreta mientras BTC Radar monitorea el mercado</string>
+    <string name="notif_up_title">Bitcoin alcanzó tu límite superior</string>
+    <string name="notif_down_title">Bitcoin alcanzó tu límite inferior</string>
+    <string name="notif_test_title">Prueba de notificación · BTC Radar</string>
+    <string name="notif_test_body">Si ves este aviso en tu teléfono o smartwatch, tus alertas nativas funcionan correctamente.</string>
+    <string name="notif_service_title">BTC Radar activo</string>
+    <string name="notif_service_body_one">Monitoreando Bitcoin · 1 alarma activa</string>
+    <string name="notif_service_body_many">Monitoreando Bitcoin · %1$d alarmas activas</string>
+    <string name="notif_action_chart">Ver gráfico</string>
+    <string name="notif_action_disable">Desactivar alarma</string>
+    <string name="notif_action_stop_service">Detener</string>
+</resources>

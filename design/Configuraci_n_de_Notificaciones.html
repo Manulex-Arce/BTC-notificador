@@ -1,0 +1,289 @@
+<!DOCTYPE html><html lang="es"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Configuración de Notificaciones — Notificador by Manulex</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="d1e2e5796ddb4cc9===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#FFB874',
+        'on-primary': '#4B2800',
+        'primary-container': '#F7931A',
+        'on-primary-container': '#2D1600',
+        'secondary': '#4AE176',
+        'on-secondary': '#003915',
+        'secondary-container': '#21C45D',
+        'on-secondary-container': '#002109',
+        'tertiary': '#86CFFF',
+        'on-tertiary': '#00344C',
+        'error': '#FFB4AB',
+        'on-error': '#690005',
+        'error-container': '#93000A',
+        'on-error-container': '#FFDAD6',
+        'bull': '#21C45D',
+        'bear': '#FF5449',
+        'surface': '#000000',
+        'surface-container-lowest': '#000000',
+        'surface-container-low': '#0B0D12',
+        'surface-container': '#12151C',
+        'surface-container-high': '#1B1F28',
+        'surface-container-highest': '#262B36',
+        'on-surface': '#E0E2EF',
+        'on-surface-variant': '#A9ABB7',
+        'outline': '#747782',
+        'outline-variant': '#232732',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Wix Madefor Display"', 'sans-serif'],
+        'headline': ['"Wix Madefor Display"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg-mobile': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-md': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Spline+Sans+Mono:wght@500&amp;family=Wix+Madefor+Display:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-screen w-full max-w-md mx-auto bg-surface flex flex-col justify-between pb-24">
+
+    <!-- Simulated Android Push Notification Banner (hidden until tested) -->
+    <div id="android-test-banner" hidden class="fixed top-gutter-md left-page-margin right-page-margin z-40 max-w-md mx-auto p-gutter-md rounded-lg bg-surface-container-high border border-secondary flex items-start gap-gutter-sm">
+      <img src="https://lh3.googleusercontent.com/aida/ALJJyrDCSvUIyWIIibx0rg8H3gvoV7ewpWqv7dvLYX0iOE4ZcIKb_dzMapNlRQbn2OcGBs277zE62I3CBXuFvTdixAwD3E1nk8PRKW6sVNtmcOckfusRzssKRxySKJCAnUOsZmVwDfCM4kuJvMJNdeWgfNgIdY4-bgeKZwV2jt1X8RsD5Jl97XdSne95Ep8tIYwoa7-jzHAN3-Z3QhZpLFhL4hpLnj3M3e4dzT5MfymRKTRHj9UGISXPzRGhDOM" alt="Notificador" class="w-8 h-8 rounded-sm object-cover shrink-0" data-stitch-original-src="5f3f292a7e27aba3===../../uploads/notificador-manulex-49abf4.webp">
+      <div class="flex-1 flex flex-col gap-gutter-xs">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <span class="font-label text-label-sm text-secondary" data-design-text-token="label-sm">Notificador · Ahora</span>
+          <button id="close-test-banner" type="button" aria-label="Cerrar vista previa" class="text-on-surface-variant hover:text-on-surface">
+            <span class="material-symbols-outlined text-label-lg">close</span>
+          </button>
+        </div>
+        <p class="font-title text-title-md text-on-surface tabular-nums" data-design-text-token="title-md">BTC superó $47,500 USD</p>
+        <p class="font-body text-body-md text-on-surface-variant tabular-nums" data-design-text-token="body-md">Precio actual: $46,250.80 (+1.24%)</p>
+      </div>
+    </div>
+
+    <!-- Top App Header (Shared Shell) -->
+    <header class="sticky top-0 z-20 bg-surface border-b border-outline-variant px-page-margin py-gutter-md flex items-center justify-between gap-gutter-sm">
+      <div class="flex items-center gap-gutter-sm">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrDCSvUIyWIIibx0rg8H3gvoV7ewpWqv7dvLYX0iOE4ZcIKb_dzMapNlRQbn2OcGBs277zE62I3CBXuFvTdixAwD3E1nk8PRKW6sVNtmcOckfusRzssKRxySKJCAnUOsZmVwDfCM4kuJvMJNdeWgfNgIdY4-bgeKZwV2jt1X8RsD5Jl97XdSne95Ep8tIYwoa7-jzHAN3-Z3QhZpLFhL4hpLnj3M3e4dzT5MfymRKTRHj9UGISXPzRGhDOM" alt="Notificador by Manulex" class="w-10 h-10 rounded-md object-cover shrink-0" data-stitch-original-src="5f3f292a7e27aba3===../../uploads/notificador-manulex-49abf4.webp">
+        <div class="flex flex-col">
+          <span class="font-headline text-title-md text-on-surface" data-design-text-token="title-md">Notificaciones</span>
+          <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Canales Android</span>
+        </div>
+      </div>
+
+      <a href="../bitcoin-radar/BitcoinRadar.html" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="Ver gráfico de Bitcoin" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-surface-container-high text-on-surface border border-outline-variant transition-colors duration-state-change ease-state-change hover:bg-surface-container-highest">
+        <span class="material-symbols-outlined text-title-md">show_chart</span>
+      </a>
+    </header>
+
+    <!-- Main Settings Content -->
+    <main class="flex-1 px-page-margin py-gutter-lg flex flex-col gap-gutter-lg">
+
+      <!-- Android Permission Status & Test Card -->
+      <section class="flex flex-col gap-gutter-md" aria-label="Estado de notificaciones Android">
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="p-gutter-md rounded-lg bg-surface-container border border-outline-variant flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-secondary text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">check_circle</span>
+              <div class="flex flex-col">
+                <h1 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Permisos Android activos</h1>
+                <p class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Avisos habilitados en segundo plano</p>
+              </div>
+            </div>
+          </div>
+
+          <button id="test-push-btn" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-md rounded-md bg-secondary-container text-on-secondary-container font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-secondary">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">notifications_active</span>
+            <span data-design-text-token="label-lg">Probar notificación Android</span>
+          </button>
+        </article>
+      </section>
+
+      <!-- Notification Channels Group -->
+      <section class="flex flex-col gap-gutter-sm" aria-label="Canales de aviso">
+        <h2 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Comportamiento de aviso</h2>
+
+        <div class="rounded-lg bg-surface-container border border-outline-variant divide-y divide-outline-variant">
+          <label class="p-gutter-md flex items-center justify-between gap-gutter-md cursor-pointer">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-primary-container text-title-md" aria-hidden="true">volume_up</span>
+              <div class="flex flex-col">
+                <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Sonido de alarma</span>
+                <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Tono fuerte al cruzar el umbral USD</span>
+              </div>
+            </div>
+            <input type="checkbox" checked class="w-5 h-5 rounded-sm bg-surface-container-high border-outline-variant text-secondary-container focus:ring-0">
+          </label>
+
+          <label class="p-gutter-md flex items-center justify-between gap-gutter-md cursor-pointer">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-primary-container text-title-md" aria-hidden="true">vibration</span>
+              <div class="flex flex-col">
+                <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Vibración intensa</span>
+                <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Patrón doble en alertas de subida o bajada</span>
+              </div>
+            </div>
+            <input type="checkbox" checked class="w-5 h-5 rounded-sm bg-surface-container-high border-outline-variant text-secondary-container focus:ring-0">
+          </label>
+
+          <label class="p-gutter-md flex items-center justify-between gap-gutter-md cursor-pointer">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-secondary text-title-md" aria-hidden="true">lock_open</span>
+              <div class="flex flex-col">
+                <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Mostrar en pantalla bloqueada</span>
+                <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Prioridad alta en Android</span>
+              </div>
+            </div>
+            <input type="checkbox" checked class="w-5 h-5 rounded-sm bg-surface-container-high border-outline-variant text-secondary-container focus:ring-0">
+          </label>
+
+          <label class="p-gutter-md flex items-center justify-between gap-gutter-md cursor-pointer">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-on-surface-variant text-title-md" aria-hidden="true">bedtime</span>
+              <div class="flex flex-col">
+                <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Silencio nocturno</span>
+                <span class="font-label text-label-sm text-on-surface-variant tabular-nums" data-design-text-token="label-sm">Pausar avisos de 23:00 a 07:00</span>
+              </div>
+            </div>
+            <input type="checkbox" class="w-5 h-5 rounded-sm bg-surface-container-high border-outline-variant text-secondary-container focus:ring-0">
+          </label>
+        </div>
+      </section>
+
+      <!-- Monitoring Interval -->
+      <section class="flex flex-col gap-gutter-sm" aria-label="Frecuencia de verificación">
+        <h2 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Frecuencia de monitoreo</h2>
+        <div class="grid grid-cols-3 gap-gutter-sm" role="radiogroup" aria-label="Intervalo de actualización de precio">
+          <button type="button" aria-pressed="true" class="poll-btn py-gutter-sm px-gutter-sm rounded-full bg-surface-container-highest text-secondary border border-secondary font-label text-label-sm">
+            <span data-design-text-token="label-sm">Tiempo real</span>
+          </button>
+          <button type="button" aria-pressed="false" class="poll-btn py-gutter-sm px-gutter-sm rounded-full bg-surface-container-high text-on-surface-variant border border-outline-variant font-label text-label-sm hover:text-on-surface">
+            <span data-design-text-token="label-sm">Cada 1 min</span>
+          </button>
+          <button type="button" aria-pressed="false" class="poll-btn py-gutter-sm px-gutter-sm rounded-full bg-surface-container-high text-on-surface-variant border border-outline-variant font-label text-label-sm hover:text-on-surface">
+            <span data-design-text-token="label-sm">Cada 5 min</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Isolated Destructive Action -->
+      <section class="pt-gutter-sm" aria-label="Acciones de pausa">
+        <button id="mute-all-btn" type="button" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-md rounded-md bg-surface-container border border-outline-variant text-error font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-surface-container-high">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">notifications_off</span>
+          <span id="mute-all-label" data-design-text-token="label-lg">Silenciar todas las alarmas</span>
+        </button>
+      </section>
+
+    </main>
+
+    <!-- Bottom Navigation Bar (Shared 3-Tab AMOLED Shell) -->
+    <nav class="fixed bottom-0 left-0 right-0 z-30 max-w-md mx-auto bg-surface border-t border-outline-variant px-gutter-lg py-gutter-sm grid grid-cols-3 gap-gutter-sm" aria-label="Navegación principal">
+      <a href="../bitcoin-radar/BitcoinRadar.html" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs rounded-md text-on-surface-variant hover:text-on-surface">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">show_chart</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Gráfico</span>
+      </a>
+      <a href="../price-alerts/PriceAlerts.html" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs rounded-md text-on-surface-variant hover:text-on-surface">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">notifications_active</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Alertas</span>
+      </a>
+      <a href="NotificationSettings.html" aria-current="page" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs rounded-md text-primary-container">
+        <span class="material-symbols-outlined text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">settings</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Ajustes</span>
+      </a>
+    </nav>
+
+  </div>
+
+  <script>
+    (function () {
+      const testBtn = document.getElementById('test-push-btn');
+      const banner = document.getElementById('android-test-banner');
+      const closeBanner = document.getElementById('close-test-banner');
+      const muteBtn = document.getElementById('mute-all-btn');
+      const muteLabel = document.getElementById('mute-all-label');
+      let muted = false;
+
+      testBtn.addEventListener('click', () => {
+        banner.removeAttribute('hidden');
+      });
+
+      closeBanner.addEventListener('click', () => {
+        banner.setAttribute('hidden', '');
+      });
+
+      document.querySelectorAll('.poll-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.poll-btn').forEach((b) => {
+            b.setAttribute('aria-pressed', 'false');
+            b.className = 'poll-btn py-gutter-sm px-gutter-sm rounded-full bg-surface-container-high text-on-surface-variant border border-outline-variant font-label text-label-sm hover:text-on-surface';
+          });
+          btn.setAttribute('aria-pressed', 'true');
+          btn.className = 'poll-btn py-gutter-sm px-gutter-sm rounded-full bg-surface-container-highest text-secondary border border-secondary font-label text-label-sm';
+        });
+      });
+
+      muteBtn.addEventListener('click', () => {
+        muted = !muted;
+        muteLabel.textContent = muted ? 'Reactivar todas las alarmas' : 'Silenciar todas las alarmas';
+      });
+    })();
+  </script>
+
+
+</body></html>

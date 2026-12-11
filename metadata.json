@@ -1,0 +1,6 @@
+{
+  "name": "BTC Radar",
+  "description": "Monitor de Bitcoin en tiempo real con gráfico interactivo AMOLED y alarmas personalizadas de precio USD/USDT con notificaciones nativas de Android. Notificador by Manulex.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
